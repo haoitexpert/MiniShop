@@ -1,0 +1,15 @@
+﻿@page "/lab1"
+@using MiniShop.Models
+
+@foreach (var p in Products)
+{
+  <ProductCardLab1 Product="p" />
+}
+
+@code{
+  List<Product> Products = new()
+  {
+    new(){ Id=1, Name="A", Price=5.5 },
+    new(){ Id=2, Name="B", Price=9.9 },
+  };
+}
