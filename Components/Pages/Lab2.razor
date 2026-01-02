@@ -1,0 +1,18 @@
+﻿@page "/lab2"
+<p>Total Added: @Total</p>
+
+@foreach (var p in Products)
+{
+  <ProductCardLab2 Product="p" OnAdd="AddOne" />
+}
+
+@code{
+    List<Product> Products = new()
+  {
+    new(){ Id=1, Name="A", Price=5.5 },
+    new(){ Id=2, Name="B", Price=9.9 },
+  };
+
+  int Total = 0;
+  void AddOne() => Total++;
+}
