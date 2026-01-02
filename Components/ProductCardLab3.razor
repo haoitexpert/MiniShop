@@ -1,0 +1,28 @@
+﻿@using MiniShop.Models
+
+<div class="border p-2 m-2"
+     style="width:260px; cursor:pointer;"
+     @onclick="SelectMe">
+
+    <b>@Product.Name</b> - @Product.Price
+
+    <div @onclick:stopPropagation="true">
+        <label>
+            <input type="checkbox" @onchange="FavChanged" />
+            Favorite
+        </label>
+    </div>
+</div>
+
+@code {
+    [Parameter] public Product Product { get; set; } = new();
+
+    [Parameter] public EventCallback<bool> OnFavoriteUpdated { get; set; }
+    [Parameter] public EventCallback<string> OnSelected { get; set; }
+
+    private Task SelectMe()
+        => OnSelected.InvokeAsync(Product.Name);
+
+    private Task FavChanged(ChangeEventArgs e)
+        => OnFavoriteUpdated.InvokeAsync((bool)e.Value!);
+}

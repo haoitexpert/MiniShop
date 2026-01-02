@@ -1,0 +1,39 @@
+﻿@page "/lab3"
+@using MiniShop.Models
+
+<p>FavoriteCount: @FavoriteCount</p>
+<p>Selected: @string.Join(", ", Selected)</p>
+
+<div class="d-flex flex-wrap">
+    @foreach (var p in Products)
+    {
+        <ProductCardLab3 Product="p"
+                         OnFavoriteUpdated="FavCountChange"
+                         OnSelected="ToggleSelected" />
+    }
+</div>
+
+@code {
+    int FavoriteCount = 0;
+
+    // chọn nhiều cái: set để khỏi trùng
+    HashSet<string> Selected = new();
+
+    void FavCountChange(bool isFav)
+    {
+        if (isFav) FavoriteCount++;
+        else FavoriteCount--;
+    }
+
+    void ToggleSelected(string name)
+    {
+        if (!Selected.Add(name))
+            Selected.Remove(name);
+    }
+
+    List<Product> Products = new()
+    {
+        new(){Id=1, Name="Midnight Blaze", Price=5.99},
+        new(){Id=2, Name="Blossom Lily", Price=10.59},
+    };
+}
